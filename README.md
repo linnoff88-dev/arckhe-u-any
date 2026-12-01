@@ -1,3 +1,5 @@
+**Idiomas:** [Português](README.pt.md)
+
 ï»¿<h1 align="center">Understand Anything</h1>
 
 <p align="center">
