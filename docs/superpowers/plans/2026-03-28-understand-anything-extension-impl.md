@@ -1143,7 +1143,7 @@ For dark presets:
 For light preset, use slightly darker versions:
 ```typescript
 "node-config": "#14b8a6",
-"node-document": "#38bdf8",
+"node-document": "#697B93",
 "node-service": "#8b5cf6",
 "node-table": "#34d399",
 "node-endpoint": "#fb923c",
