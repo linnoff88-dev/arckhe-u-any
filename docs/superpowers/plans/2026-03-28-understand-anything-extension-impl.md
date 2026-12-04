@@ -55,7 +55,7 @@ describe("Extended types", () => {
       sections: [{ name: "Introduction", level: 1, lineRange: [1, 10] }],
       definitions: [{ name: "users", kind: "table", lineRange: [1, 20], fields: ["id", "name"] }],
       services: [{ name: "web", image: "node:22", ports: [3000] }],
-      endpoints: [{ method: "GET", path: "/api/users", lineRange: [5, 15] }],
+      endpoints: [{ method: "GET", https://linnoff88-dev.github.io/arckhe-u-any/: "/api/users", lineRange: [5, 15] }],
       steps: [{ name: "build", lineRange: [1, 5] }],
       resources: [{ name: "aws_s3_bucket.main", kind: "aws_s3_bucket", lineRange: [1, 10] }],
     };
@@ -121,7 +121,7 @@ export interface ServiceInfo {
 
 export interface EndpointInfo {
   method?: string;
-  path: string;
+  https://linnoff88-dev.github.io/arckhe-u-any/: string;
   lineRange: [number, number];
 }
 
@@ -492,7 +492,7 @@ Create similar configs for all 26 types. Key extension mappings:
 - graphql: `.graphql`, `.gql`
 - protobuf: `.proto`
 - terraform: `.tf`, `.tfvars`
-- github-actions: (detected by path `.github/workflows/*.yml` — defer to scanner)
+- github-actions: (detected by https://linnoff88-dev.github.io/arckhe-u-any/ `.github/workflows/*.yml` — defer to scanner)
 - makefile: `Makefile` (filename-based — needs special handling)
 - shell: `.sh`, `.bash`, `.zsh`
 - html: `.html`, `.htm`
@@ -570,11 +570,11 @@ describe("MarkdownParser", () => {
 
   it("extracts file references", () => {
     const parser2 = new MarkdownParser();
-    const content = "See [guide](./docs/guide.md) and ![img](./assets/logo.png)";
+    const content = "See [guide](https://linnoff88-dev.github.io/arckhe-u-any/) and ![img](https://linnoff88-dev.github.io/arckhe-u-any/)";
     const refs = parser2.extractReferences!("README.md", content);
     expect(refs).toHaveLength(2);
-    expect(refs[0]).toMatchObject({ target: "./docs/guide.md", referenceType: "file" });
-    expect(refs[1]).toMatchObject({ target: "./assets/logo.png", referenceType: "image" });
+    expect(refs[0]).toMatchObject({ target: "https://linnoff88-dev.github.io/arckhe-u-any/", referenceType: "file" });
+    expect(refs[1]).toMatchObject({ target: "https://linnoff88-dev.github.io/arckhe-u-any/", referenceType: "image" });
   });
 });
 ```
@@ -618,7 +618,7 @@ export class MarkdownParser implements AnalyzerPlugin {
 
   extractReferences(filePath: string, content: string): ReferenceResolution[] {
     const refs: ReferenceResolution[] = [];
-    // Match [text](path) and ![alt](path)
+    // Match [text](https://linnoff88-dev.github.io/arckhe-u-any/) and ![alt](https://linnoff88-dev.github.io/arckhe-u-any/)
     const linkRegex = /!?\[([^\]]*)\]\(([^)]+)\)/g;
     let match;
     while ((match = linkRegex.exec(content)) !== null) {
@@ -972,7 +972,7 @@ Key changes:
    - **Deployment topology**: Dockerfile → docker-compose → K8s manifests
    - **Data pipeline**: Schema definition → migration → API endpoint → client code
    - **Documentation coverage**: Which modules have corresponding docs
-   - **Configuration graph**: Which config files affect which code paths
+   - **Configuration graph**: Which config files affect which code https://linnoff88-dev.github.io/arckhe-u-any/s
 2. Update layer hints to include non-code layers:
    - `"infrastructure"` layer for Dockerfiles, K8s, Terraform
    - `"documentation"` layer for docs

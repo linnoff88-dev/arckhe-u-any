@@ -1492,7 +1492,7 @@ Create `understand-anything-plugin/skills/understand-knowledge/formats/plain.md`
 
 Cover:
 - Detection: fallback when no other format detected
-- Links: standard markdown `[text](relative/path.md)` links
+- Links: standard markdown `[text](https://linnoff88-dev.github.io/arckhe-u-any/)` links
 - Structure: folder hierarchy provides categorization
 - Headings: `#` hierarchy provides structure within files
 - No special metadata expectations

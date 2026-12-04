@@ -12,7 +12,7 @@ Inspirada no padrêo LLM Wiki de Andrej Karpathy — onde um LLM compila e mant�
 
 - Aceitar qualquer base de conhecimento baseada em markdown (Obsidian vault, Logseq graph, Dendron workspace, Foam, LLM wiki estilo Karpathy, Zettelkasten ou markdown puro)
 - Auto-detectar o formato e adaptar o parsing de acordo
-- Usar análise por LLM para descobrir relações implícitas além dos links explícitos
+- Usar análise por LLM para descobrir relações implícitas além dos https://linnoff88-dev.github.io/arckhe-u-any/ explícitos
 - Produzir um grafo de conhecimento com nós e arestas tipados
 - Visualizar no dashboard existente com layout, sidebar e reading mode específicos para conhecimento
 
@@ -76,8 +76,8 @@ export type EdgeType =
 ```typescript
 export interface KnowledgeMeta {
   format?: "obsidian" | "logseq" | "dendron" | "foam" | "karpathy" | "zettelkasten" | "plain";
-  wikilinks?: string[];
-  backlinks?: string[];
+  wikihttps://linnoff88-dev.github.io/arckhe-u-any/?: string[];
+  backhttps://linnoff88-dev.github.io/arckhe-u-any/?: string[];
   frontmatter?: Record<string, unknown>;
   sourceUrl?: string;
   confidence?: number; // 0-1, for LLM-inferred relationships
@@ -124,7 +124,7 @@ Escaneia o diretório alvo por arquivos/padrões de assinatura. Ordem de priorid
 | 3 | `.dendron.yml` ou `*.schema.yml` | Dendron |
 | 4 | `.foam/` ou `.vscode/foam.json` | Foam |
 | 5 | `raw/` + `wiki/` + `index.md` | Karpathy |
-| 6 | `[[wikilinks]]` + prefixos de ID únicos em nomes de arquivo | Zettelkasten |
+| 6 | `[[wikihttps://linnoff88-dev.github.io/arckhe-u-any/]]` + prefixos de ID únicos em nomes de arquivo | Zettelkasten |
 | 7 | Fallback | Markdown puro |
 
 ### Guias de Formato
@@ -135,7 +135,7 @@ Localizados em `skills/understand-knowledge/formats/`. Cada guia diz aos agentes
 skills/understand-knowledge/
   SKILL.md
   formats/
-    obsidian.md        — [[wikilinks]], [[note|alias]], [[note#heading]],
+    obsidian.md        — [[wikihttps://linnoff88-dev.github.io/arckhe-u-any/]], [[note|alias]], [[note#heading]],
                          #tags, YAML frontmatter, .obsidian/ config,
                          dataview annotations, canvas files
     logseq.md          — block-based outliner, ((block-refs)),
@@ -143,20 +143,20 @@ skills/understand-knowledge/
                          property:: value syntax, TODO/DONE states
     dendron.md         — dot-delimited hierarchy (a.b.c.md),
                          .schema.yml for structure validation,
-                         cross-vault links, refactoring rules
-    foam.md            — [[wikilinks]] + link reference definitions
-                         at file bottom, .foam/config, placeholder links
+                         cross-vault https://linnoff88-dev.github.io/arckhe-u-any/, refactoring rules
+    foam.md            — [[wikihttps://linnoff88-dev.github.io/arckhe-u-any/]] + link reference definitions
+                         at file bottom, .foam/config, placeholder https://linnoff88-dev.github.io/arckhe-u-any/
     karpathy.md        — raw/ → wiki/ pipeline, index.md master map,
                          log.md append-only record, _meta/ state,
                          LLM-maintained cross-references
     zettelkasten.md    — atomic notes, unique ID prefixes (timestamps),
-                         typed semantic links, one idea per note
-    plain.md           — standard [markdown](links), folder hierarchy,
+                         typed semantic https://linnoff88-dev.github.io/arckhe-u-any/, one idea per note
+    plain.md           — standard [markdown](https://linnoff88-dev.github.io/arckhe-u-any/), folder hierarchy,
                          heading structure, no special conventions
 ```
 
 Cada guia de formato cobre:
-- Como parsear links (wikilinks vs standard vs block refs)
+- Como parsear https://linnoff88-dev.github.io/arckhe-u-any/ (wikihttps://linnoff88-dev.github.io/arckhe-u-any/ vs standard vs block refs)
 - Onde vivem os metadados (frontmatter vs propriedades inline vs propriedades de bloco)
 - O que a estrutura de pastas significa (journals/ = notas diárias, pages/ = notas permanentes)
 - Que convenções respeitar vs o que inferir
@@ -182,7 +182,7 @@ knowledge-scanner → format-detector → article-analyzer → relationship-buil
 |-------|-------|--------|-------|
 | `knowledge-scanner` | Path do diretório alvo | Manifest de arquivos: todos `.md` com paths, tamanhos, preview das primeiras 20 linhas | `inherit` |
 | `format-detector` | Manifest de arquivos + estrutura de diretório | Formato detectado + hints de parsing específicos do formato | `inherit` |
-| `article-analyzer` | Arquivo `.md` individual + guia de formato | Nós por arquivo (article, entities, claims) + arestas explícitas (wikilinks, tags) | `inherit` |
+| `article-analyzer` | Arquivo `.md` individual + guia de formato | Nós por arquivo (article, entities, claims) + arestas explícitas (wikihttps://linnoff88-dev.github.io/arckhe-u-any/, tags) | `inherit` |
 | `relationship-builder` | Todos os resultados por arquivo | Arestas implícitas cross-file (builds_on, contradicts, categorized_under) + agrupamento de tópicos + camadas | `inherit` |
 | `graph-reviewer` | Grafo montado | Grafo validado — entidades dedup-ed, pesos de aresta consistentes, detecçêo de órfêos | `inherit` |
 
@@ -191,7 +191,7 @@ knowledge-scanner → format-detector → article-analyzer → relationship-buil
 - **Sem tree-sitter** — parsing de markdown é mais simples, principalmente regex + interpretaçêo por LLM
 - **format-detector** substitui detecçêo de framework — escolhe o guia de formato correto
 - **article-analyzer** substitui file-analyzer — extrai conceitos de conhecimento em vez de estrutura de código
-- **relationship-builder** é o passo LLM pesado — descobre conexões implícitas cross-file que links explícitos perdem
+- **relationship-builder** é o passo LLM pesado — descobre conexões implícitas cross-file que https://linnoff88-dev.github.io/arckhe-u-any/ explícitos perdem
 - **graph-reviewer** permanece similar — valida o grafo montado por consistência
 
 ### Arquivos Intermediários
@@ -241,7 +241,7 @@ Substitui o NodeInfo quando um grafo de conhecimento é carregado:
 | Seleçêo | Sidebar Mostra |
 |-----------|---------------|
 | Nada selecionado | ProjectOverview: formato detectado, total de articles/entities/topics/claims/sources |
-| Nó article | Título, summary, tags, metadados de frontmatter, lista de backlinks (clicáveis), links de saída, tópicos relacionados |
+| Nó article | Título, summary, tags, metadados de frontmatter, lista de backhttps://linnoff88-dev.github.io/arckhe-u-any/ (clicáveis), https://linnoff88-dev.github.io/arckhe-u-any/ de saída, tópicos relacionados |
 | Nó entity | Nome, tipo (person/tool/paper/org), artigos que mencionam, relações com outras entities |
 | Nó topic | Descriçêo, artigos filhos, entities filhas, conexões cross-topic |
 | Nó claim | Texto da asserçêo, artigos que sustentam, claims contradizentes (se houver), score de confiança |
@@ -251,7 +251,7 @@ Substitui o NodeInfo quando um grafo de conhecimento é carregado:
 
 - Clicar em um nó article dispara um painel de leitura que desliza de baixo (mesmo padrêo do overlay atual de visualizador de código)
 - Mostra o markdown completo compilado renderizado como HTML
-- Inclui uma mini sidebar de backlinks dentro do painel
+- Inclui uma mini sidebar de backhttps://linnoff88-dev.github.io/arckhe-u-any/ dentro do painel
 - Clicar em um `[[wikilink]]` ou referência de entity no painel de leitura navega o grafo até aquele nó
 
 ### Estilizaçêo Visual de Nó
@@ -330,8 +330,8 @@ skills/understand-knowledge/
 
 | Ferramentas Existentes | Limitaçêo | Nossa Vantagem |
 |---------------|-----------|---------------|
-| Graph view do Obsidian | Arestas sem tipo — todos os links parecem iguais | Arestas tipadas: cites, contradicts, builds_on |
-| Graph do Logseq | Só mostra links explícitos | LLM descobre relações implícitas |
+| Graph view do Obsidian | Arestas sem tipo — todos os https://linnoff88-dev.github.io/arckhe-u-any/ parecem iguais | Arestas tipadas: cites, contradicts, builds_on |
+| Graph do Logseq | Só mostra https://linnoff88-dev.github.io/arckhe-u-any/ explícitos | LLM descobre relações implícitas |
 | Todas as ferramentas PKM | Suportam só um formato | Suporte cross-format com auto-detecçêo |
 | LLM Wiki do Karpathy | Wiki plana de texto, sem visualizaçêo | Dashboard de grafo interativo com tours guiados |
 | Nenhuma | Sem tours de grafo de conhecimento | Modo tour percorre uma base de conhecimento passo a passo |

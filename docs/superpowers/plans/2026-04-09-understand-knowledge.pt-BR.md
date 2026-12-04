@@ -1494,7 +1494,7 @@ Crie `understand-anything-plugin/skills/understand-knowledge/formats/plain.md`:
 
 Cobrir:
 - Detecçêo: fallback quando nenhum outro formato é detectado
-- Links: links markdown padrêo `[text](relative/path.md)`
+- Links: links markdown padrêo `[text](https://linnoff88-dev.github.io/arckhe-u-any/)`
 - Estrutura: hierarquia de pastas fornece categorizaçêo
 - Headings: hierarquia `#` fornece estrutura dentro de arquivos
 - Sem expectativas de metadados especiais

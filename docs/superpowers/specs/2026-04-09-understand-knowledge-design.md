@@ -10,7 +10,7 @@ Inspired by Andrej Karpathy's LLM Wiki pattern — where an LLM compiles and mai
 
 - Accept any markdown-based knowledge base (Obsidian vault, Logseq graph, Dendron workspace, Foam, Karpathy-style LLM wiki, Zettelkasten, or plain markdown)
 - Auto-detect the format and adapt parsing accordingly
-- Use LLM analysis to discover implicit relationships beyond explicit links
+- Use LLM analysis to discover implicit relationships beyond explicit https://linnoff88-dev.github.io/arckhe-u-any/
 - Produce a knowledge graph with typed nodes and edges
 - Visualize in the existing dashboard with knowledge-specific layout, sidebar, and reading mode
 
@@ -74,8 +74,8 @@ export type EdgeType =
 ```typescript
 export interface KnowledgeMeta {
   format?: "obsidian" | "logseq" | "dendron" | "foam" | "karpathy" | "zettelkasten" | "plain";
-  wikilinks?: string[];
-  backlinks?: string[];
+  wikihttps://linnoff88-dev.github.io/arckhe-u-any/?: string[];
+  backhttps://linnoff88-dev.github.io/arckhe-u-any/?: string[];
   frontmatter?: Record<string, unknown>;
   sourceUrl?: string;
   confidence?: number; // 0-1, for LLM-inferred relationships
@@ -122,7 +122,7 @@ Scans the target directory for signature files/patterns. Priority order (first m
 | 3 | `.dendron.yml` or `*.schema.yml` | Dendron |
 | 4 | `.foam/` or `.vscode/foam.json` | Foam |
 | 5 | `raw/` + `wiki/` + `index.md` | Karpathy |
-| 6 | `[[wikilinks]]` + unique ID prefixes in filenames | Zettelkasten |
+| 6 | `[[wikihttps://linnoff88-dev.github.io/arckhe-u-any/]]` + unique ID prefixes in filenames | Zettelkasten |
 | 7 | Fallback | Plain markdown |
 
 ### Format Guides
@@ -133,7 +133,7 @@ Located at `skills/understand-knowledge/formats/`. Each guide tells the LLM agen
 skills/understand-knowledge/
   SKILL.md
   formats/
-    obsidian.md        — [[wikilinks]], [[note|alias]], [[note#heading]],
+    obsidian.md        — [[wikihttps://linnoff88-dev.github.io/arckhe-u-any/]], [[note|alias]], [[note#heading]],
                          #tags, YAML frontmatter, .obsidian/ config,
                          dataview annotations, canvas files
     logseq.md          — block-based outliner, ((block-refs)),
@@ -141,20 +141,20 @@ skills/understand-knowledge/
                          property:: value syntax, TODO/DONE states
     dendron.md         — dot-delimited hierarchy (a.b.c.md),
                          .schema.yml for structure validation,
-                         cross-vault links, refactoring rules
-    foam.md            — [[wikilinks]] + link reference definitions
-                         at file bottom, .foam/config, placeholder links
+                         cross-vault https://linnoff88-dev.github.io/arckhe-u-any/, refactoring rules
+    foam.md            — [[wikihttps://linnoff88-dev.github.io/arckhe-u-any/]] + link reference definitions
+                         at file bottom, .foam/config, placeholder https://linnoff88-dev.github.io/arckhe-u-any/
     karpathy.md        — raw/ → wiki/ pipeline, index.md master map,
                          log.md append-only record, _meta/ state,
                          LLM-maintained cross-references
     zettelkasten.md    — atomic notes, unique ID prefixes (timestamps),
-                         typed semantic links, one idea per note
-    plain.md           — standard [markdown](links), folder hierarchy,
+                         typed semantic https://linnoff88-dev.github.io/arckhe-u-any/, one idea per note
+    plain.md           — standard [markdown](https://linnoff88-dev.github.io/arckhe-u-any/), folder hierarchy,
                          heading structure, no special conventions
 ```
 
 Each format guide covers:
-- How to parse links (wikilinks vs standard vs block refs)
+- How to parse https://linnoff88-dev.github.io/arckhe-u-any/ (wikihttps://linnoff88-dev.github.io/arckhe-u-any/ vs standard vs block refs)
 - Where metadata lives (frontmatter vs inline properties vs block properties)
 - What the folder structure means (journals/ = daily notes, pages/ = permanent notes)
 - What conventions to respect vs what to infer
@@ -180,7 +180,7 @@ knowledge-scanner → format-detector → article-analyzer → relationship-buil
 |-------|-------|--------|-------|
 | `knowledge-scanner` | Target directory path | File manifest: all `.md` files with paths, sizes, first 20 lines preview | `inherit` |
 | `format-detector` | File manifest + directory structure | Detected format + format-specific parsing hints | `inherit` |
-| `article-analyzer` | Individual `.md` file + format guide | Per-file nodes (article, entities, claims) + explicit edges (wikilinks, tags) | `inherit` |
+| `article-analyzer` | Individual `.md` file + format guide | Per-file nodes (article, entities, claims) + explicit edges (wikihttps://linnoff88-dev.github.io/arckhe-u-any/, tags) | `inherit` |
 | `relationship-builder` | All per-file results | Cross-file implicit edges (builds_on, contradicts, categorized_under) + topic clustering + layers | `inherit` |
 | `graph-reviewer` | Assembled graph | Validated graph — deduped entities, consistent edge weights, orphan detection | `inherit` |
 
@@ -189,7 +189,7 @@ knowledge-scanner → format-detector → article-analyzer → relationship-buil
 - **No tree-sitter** — markdown parsing is simpler, mostly regex + LLM interpretation
 - **format-detector** replaces framework detection — picks the right format guide
 - **article-analyzer** replaces file-analyzer — extracts knowledge concepts instead of code structure
-- **relationship-builder** is the heavy LLM step — discovers implicit connections across files that explicit links miss
+- **relationship-builder** is the heavy LLM step — discovers implicit connections across files that explicit https://linnoff88-dev.github.io/arckhe-u-any/ miss
 - **graph-reviewer** stays similar — validates the assembled graph for consistency
 
 ### Intermediate Files
@@ -239,7 +239,7 @@ Replaces NodeInfo when a knowledge graph is loaded:
 | Selection | Sidebar Shows |
 |-----------|---------------|
 | Nothing selected | ProjectOverview: format detected, total articles/entities/topics/claims/sources |
-| Article node | Title, summary, tags, frontmatter metadata, backlinks list (clickable), outgoing links, related topics |
+| Article node | Title, summary, tags, frontmatter metadata, backhttps://linnoff88-dev.github.io/arckhe-u-any/ list (clickable), outgoing https://linnoff88-dev.github.io/arckhe-u-any/, related topics |
 | Entity node | Name, type (person/tool/paper/org), articles that mention it, relationships to other entities |
 | Topic node | Description, child articles, child entities, cross-topic connections |
 | Claim node | Assertion text, supporting articles, contradicting claims (if any), confidence score |
@@ -249,7 +249,7 @@ Replaces NodeInfo when a knowledge graph is loaded:
 
 - Clicking an article node triggers a reading panel that slides up from the bottom (same pattern as current code viewer overlay)
 - Shows the full compiled markdown rendered as HTML
-- Includes a mini backlinks sidebar within the panel
+- Includes a mini backhttps://linnoff88-dev.github.io/arckhe-u-any/ sidebar within the panel
 - Clicking a `[[wikilink]]` or entity reference in the reading panel navigates the graph to that node
 
 ### Node Visual Styling
@@ -328,8 +328,8 @@ skills/understand-knowledge/
 
 | Existing Tools | Limitation | Our Advantage |
 |---------------|-----------|---------------|
-| Obsidian graph view | Untyped edges — all links look the same | Typed edges: cites, contradicts, builds_on |
-| Logseq graph | Only shows explicit links | LLM discovers implicit relationships |
+| Obsidian graph view | Untyped edges — all https://linnoff88-dev.github.io/arckhe-u-any/ look the same | Typed edges: cites, contradicts, builds_on |
+| Logseq graph | Only shows explicit https://linnoff88-dev.github.io/arckhe-u-any/ | LLM discovers implicit relationships |
 | All PKM tools | Single-format only | Cross-format support with auto-detection |
 | Karpathy LLM Wiki | Flat text wiki, no visualization | Interactive graph dashboard with guided tours |
 | None | No knowledge graph tours | Tour mode walks through a knowledge base step by step |

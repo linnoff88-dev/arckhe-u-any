@@ -57,7 +57,7 @@ describe("Extended types", () => {
       sections: [{ name: "Introduction", level: 1, lineRange: [1, 10] }],
       definitions: [{ name: "users", kind: "table", lineRange: [1, 20], fields: ["id", "name"] }],
       services: [{ name: "web", image: "node:22", ports: [3000] }],
-      endpoints: [{ method: "GET", path: "/api/users", lineRange: [5, 15] }],
+      endpoints: [{ method: "GET", https://linnoff88-dev.github.io/arckhe-u-any/: "/api/users", lineRange: [5, 15] }],
       steps: [{ name: "build", lineRange: [1, 5] }],
       resources: [{ name: "aws_s3_bucket.main", kind: "aws_s3_bucket", lineRange: [1, 10] }],
     };
@@ -123,7 +123,7 @@ export interface ServiceInfo {
 
 export interface EndpointInfo {
   method?: string;
-  path: string;
+  https://linnoff88-dev.github.io/arckhe-u-any/: string;
   lineRange: [number, number];
 }
 
@@ -494,7 +494,7 @@ Crie configs similares para os 26 tipos. Mapeamentos-chave de extensêo:
 - graphql: `.graphql`, `.gql`
 - protobuf: `.proto`
 - terraform: `.tf`, `.tfvars`
-- github-actions: (detectado pelo path `.github/workflows/*.yml` — adiar para o scanner)
+- github-actions: (detectado pelo https://linnoff88-dev.github.io/arckhe-u-any/ `.github/workflows/*.yml` — adiar para o scanner)
 - makefile: `Makefile` (por filename — precisa de tratamento especial)
 - shell: `.sh`, `.bash`, `.zsh`
 - html: `.html`, `.htm`
@@ -572,11 +572,11 @@ describe("MarkdownParser", () => {
 
   it("extracts file references", () => {
     const parser2 = new MarkdownParser();
-    const content = "See [guide](./docs/guide.md) and ![img](./assets/logo.png)";
+    const content = "See [guide](https://linnoff88-dev.github.io/arckhe-u-any/) and ![img](https://linnoff88-dev.github.io/arckhe-u-any/)";
     const refs = parser2.extractReferences!("README.md", content);
     expect(refs).toHaveLength(2);
-    expect(refs[0]).toMatchObject({ target: "./docs/guide.md", referenceType: "file" });
-    expect(refs[1]).toMatchObject({ target: "./assets/logo.png", referenceType: "image" });
+    expect(refs[0]).toMatchObject({ target: "https://linnoff88-dev.github.io/arckhe-u-any/", referenceType: "file" });
+    expect(refs[1]).toMatchObject({ target: "https://linnoff88-dev.github.io/arckhe-u-any/", referenceType: "image" });
   });
 });
 ```
@@ -620,7 +620,7 @@ export class MarkdownParser implements AnalyzerPlugin {
 
   extractReferences(filePath: string, content: string): ReferenceResolution[] {
     const refs: ReferenceResolution[] = [];
-    // Match [text](path) and ![alt](path)
+    // Match [text](https://linnoff88-dev.github.io/arckhe-u-any/) and ![alt](https://linnoff88-dev.github.io/arckhe-u-any/)
     const linkRegex = /!?\[([^\]]*)\]\(([^)]+)\)/g;
     let match;
     while ((match = linkRegex.exec(content)) !== null) {
